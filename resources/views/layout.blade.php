@@ -1,11 +1,60 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BeautyHealth - Spa, Nha Khoa & Affiliate</title>
+   
+   <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{{ $seoData->meta_title ?? 'Tên mặc định' }}</title>
+
+    <meta name="description" content="{{ $seoData->meta_description ?? '' }}">
+    <meta name="keywords" content="{{ $seoData->meta_keywords ?? '' }}">
+    <!-- Meta Robots -->
+    <meta name="robots" content="noindex, nofollow">
+
+
+    <meta name="author" content="{{ $seoData->author ?? '' }}">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="{{ $seoData->canonical ?? request()->fullUrl() }}">
+    <!-- Open Graph -->
+    <meta property="og:title" content="{{ $seoData->og_title ?? '' }}">
+    <meta property="og:description" content="{{ $seoData->og_description ?? '' }}">
+    <meta property="og:image" content="{{ asset('storage/' . ($seoData->og_image ?? 'avatars/logo.png')) }}">
+    <meta property="og:url" content="{{ $seoData->og_url ?? request()->fullUrl() }}">
+    <meta property="og:type" content="{{ $seoData->og_type ?? 'website' }}">
+    <meta property="og:site_name" content="{{ $seoData->og_site_name ?? '' }}">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="{{ $seoData->twitter_card ?? 'summary_large_image' }}">
+    <meta name="twitter:title" content="{{ $seoData->twitter_title ?? '' }}">
+    <meta name="twitter:description" content="{{ $seoData->twitter_description ?? '' }}">
+    <meta name="twitter:image" content="{{ asset('storage/' . ($seoData->twitter_image ?? 'avatars/logo.png')) }}">
+    <!-- Theme Color (Mobile Browsers) -->
+    <meta name="theme-color" content="{{ $seoData->theme_color ?? '' }}">
+    <!-- Favicon -->
+<link rel="icon" href="{{ asset('storage/avatars/logo.png') }}" type="image/x-icon">
+
+  
+
+    <!-- SCHEMA JSON -->
+    @if (!empty($seoData->scheme))
+        <script type="application/ld+json">{!! $seoData->scheme !!}</script>
+    @endif
+    @if (!empty($seoData->scheme1))
+        <script type="application/ld+json">{!! $seoData->scheme1 !!}</script>
+    @endif
+    @if (!empty($seoData->scheme2))
+        <script type="application/ld+json">{!! $seoData->scheme2 !!}</script>
+    @endif
+    @if (!empty($seoData->scheme3))
+        <script type="application/ld+json">{!! $seoData->scheme3 !!}</script>
+    @endif
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+       
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+   
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; }
@@ -36,9 +85,9 @@
     @include('nav')
 
     <!-- Main Content -->
-    <main id="mainContent">
-          @yield('main')
-    </main>
+<main id="mainContent" style="padding-top: 50px;">
+    @yield('main')
+</main>
 
    <!-- Book modal -->
       @include('bookmodal')
@@ -71,11 +120,7 @@
             document.getElementById('dentalDetailPage').classList.remove('hidden');
         }
 
-        function showAffiliate() {
-            showHome();
-            document.getElementById('affiliateProductsPage').scrollIntoView({ behavior: 'smooth' });
-        }
-
+        
         function showPartner() {
             showHome();
             document.getElementById('partner').scrollIntoView({ behavior: 'smooth' });

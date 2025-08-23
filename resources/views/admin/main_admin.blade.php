@@ -1,6 +1,6 @@
-@extends('admin_layout')
+@extends('admin')
 
-@section('main_content')
+@section('main_admin')
 <!-- Festival Banner -->
 <div class="festival-banner text-white py-3">
     <div class="container mx-auto px-6">

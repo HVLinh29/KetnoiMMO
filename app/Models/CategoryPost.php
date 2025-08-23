@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class CategoryPost extends Model
+{
+    use HasFactory;
+
+    protected $table = 'tbl_category_post'; // tên bảng
+
+    protected $fillable = [
+        'name',
+        'slug',
+        'description',
+        'post_count'
+    ];
+}
